@@ -445,7 +445,7 @@ Every page was also opened in a headless browser for every role at five screen s
 
 ## 📄 License
 
-© 2026 Syed Ahmad Galib. All rights reserved.
+© 2026 Tanvir Ahmed. All rights reserved.
 
 <div align="center">
 
