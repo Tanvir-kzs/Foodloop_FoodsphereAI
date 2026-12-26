@@ -445,7 +445,7 @@ Every page was also opened in a headless browser for every role at five screen s
 
 ## 📄 License
 
-© 2026 Tanvir Ahmed. All rights reserved.
+© 2026 Tanvir Ahmed. All rights reserved. You may view the code and run it on your own computer to evaluate it. Copying, publishing, hosting or presenting it as your own work needs written permission. See [`LICENSE`](LICENSE).
 
 <div align="center">
 
