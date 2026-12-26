@@ -13,7 +13,7 @@ const schema = z.object({
   file_name: z.string().trim().min(1).max(200).regex(/\.csv$/i, 'Only .csv files are accepted.'),
   mode: z.enum(['validate', 'import']),
   content: z.string().optional(),
-  rows: z.array(z.record(z.string().max(300))).max(CSV_MAX_ROWS).optional(),
+  rows: z.array(z.record(z.string(), z.string().max(300))).max(CSV_MAX_ROWS).optional(),
 });
 
 export const POST = handle(async (req) => {

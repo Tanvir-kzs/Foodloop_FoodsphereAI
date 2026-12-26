@@ -16,7 +16,7 @@ export const passwordRule = z
 /** Checked alongside the other fields (as an intersection), so a missing or different confirmation is reported in
  *  the same pass as every other field error, not only after everything else is valid. */
 export const confirmPasswordRule = z
-  .object({ password: z.unknown(), confirm_password: z.unknown() })
+  .object({ password: z.unknown().optional(), confirm_password: z.unknown().optional() })
   .superRefine((d, ctx) => {
     if (!d.confirm_password) ctx.addIssue({ code: 'custom', path: ['confirm_password'], message: 'Confirm your password.' });
     else if (d.password !== d.confirm_password) ctx.addIssue({ code: 'custom', path: ['confirm_password'], message: 'Passwords do not match.' });
@@ -29,7 +29,7 @@ export const registerSchema = z
     password: passwordRule,
     confirm_password: z.string(),
     role: z.enum(['donor', 'recipient', 'volunteer'], {
-      errorMap: () => ({ message: 'Choose an account type.' }),
+      error: 'Choose an account type.',
     }),
     phone: z
       .string()
@@ -38,7 +38,7 @@ export const registerSchema = z
       .regex(/^$|^\+?[0-9\s-]{7,20}$/, 'Enter a valid phone number.')
       .optional(),
     accept_terms: z.literal(true, {
-      errorMap: () => ({ message: 'You must accept the Terms and Privacy Policy.' }),
+      error: 'You must accept the Terms and Privacy Policy.',
     }),
   })
   .and(confirmPasswordRule);
@@ -85,12 +85,12 @@ const orgBase = {
 
 export const donorOrgSchema = z.object({
   ...orgBase,
-  organization_type: z.enum(BUSINESS_TYPES, { errorMap: () => ({ message: 'Choose a business type.' }) }),
+  organization_type: z.enum(BUSINESS_TYPES, { error: 'Choose a business type.' }),
 });
 
 export const recipientOrgSchema = z.object({
   ...orgBase,
-  organization_type: z.enum(ORG_TYPES, { errorMap: () => ({ message: 'Choose an organization type.' }) }),
+  organization_type: z.enum(ORG_TYPES, { error: 'Choose an organization type.' }),
   accepted_categories: z.array(z.enum(FOOD_CATEGORIES)).min(1, 'Choose at least one food category.'),
   storage_capabilities: z.array(z.enum(STORAGE)).min(1, 'Choose at least one storage capability.'),
   receiving_capacity: z.coerce.number().positive('Capacity must be greater than 0.').max(100000),
@@ -111,7 +111,7 @@ export const inventorySchema = z.object({
 export const donationSchema = z
   .object({
     item_name: trimmed(2, 120, 'Food item name'),
-    food_category: z.enum(FOOD_CATEGORIES, { errorMap: () => ({ message: 'Choose a food category.' }) }),
+    food_category: z.enum(FOOD_CATEGORIES, { error: 'Choose a food category.' }),
     quantity_available: z.coerce.number().positive('Quantity must be greater than 0.').max(100000),
     unit: z.enum(UNITS),
     prepared_at: z.string().optional().nullable(),

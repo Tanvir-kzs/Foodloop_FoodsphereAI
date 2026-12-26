@@ -5,7 +5,7 @@ import { FOOD_CATEGORIES, WEATHER } from '@/lib/constants';
 
 export const dynamic = 'force-dynamic';
 
-const perCategory = z.record(z.coerce.number().min(0).max(100000)).optional();
+const perCategory = z.record(z.string(), z.coerce.number().min(0).max(100000)).optional();
 const schema = z.object({
   category: z.union([z.literal('all'), z.enum(FOOD_CATEGORIES)]),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use YYYY-MM-DD.'),
@@ -13,7 +13,7 @@ const schema = z.object({
   promotion: z.boolean().optional(),
   purchase: perCategory,
   shelf_life: perCategory,
-  storage_temperature: z.record(z.coerce.number().min(-40).max(60)).optional(),
+  storage_temperature: z.record(z.string(), z.coerce.number().min(-40).max(60)).optional(),
 });
 
 export const POST = handle(async (req) => {
