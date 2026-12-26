@@ -4,9 +4,9 @@
 
 <br />
 
-[![Live website](https://img.shields.io/badge/Live_website-open_FoodLoop-1e523a?style=for-the-badge&logo=vercel&logoColor=white)](https://foodloop-beta.vercel.app)
-[![Documentation](https://img.shields.io/badge/Docs-models,_data_&_AI-d97706?style=for-the-badge&logo=readthedocs&logoColor=white)](https://foodloop-beta.vercel.app/docs)
-[![Health](https://img.shields.io/badge/Health-check-2a9d8f?style=for-the-badge&logo=statuspage&logoColor=white)](https://foodloop-beta.vercel.app/api/health)
+[![Live website](https://img.shields.io/badge/Live_website-open_FoodLoop-1e523a?style=for-the-badge&logo=vercel&logoColor=white)](https://foodloop-foodsphereai.vercel.app)
+[![Documentation](https://img.shields.io/badge/Docs-models,_data_&_AI-d97706?style=for-the-badge&logo=readthedocs&logoColor=white)](https://foodloop-foodsphereai.vercel.app/docs)
+[![Health](https://img.shields.io/badge/Health-check-2a9d8f?style=for-the-badge&logo=statuspage&logoColor=white)](https://foodloop-foodsphereai.vercel.app/api/health)
 [![How to use](https://img.shields.io/badge/How_to_use-step_by_step_guide-e9c46a?style=for-the-badge&logo=readthedocs&logoColor=black)](HOW_TO_USE.md)
 
 ![Next.js 15](https://img.shields.io/badge/Next.js_15-000000?style=flat-square&logo=nextdotjs&logoColor=white)
@@ -70,7 +70,7 @@ Every status change is checked on the server and saved with who made it and when
 
 ## 🚀 Try it
 
-Open **[foodloop-beta.vercel.app](https://foodloop-beta.vercel.app)** and sign in with any demo account. The password for all of them is `Demo@1234`.
+Open **[foodloop-foodsphereai.vercel.app](https://foodloop-foodsphereai.vercel.app)** and sign in with any demo account. The password for all of them is `Demo@1234`.
 
 | Role | Email | Try this |
 | --- | --- | --- |
@@ -360,8 +360,8 @@ flowchart LR
 You only need **Node.js 22.5 or newer**. No `.env` file, database server or Python is required for the website.
 
 ```bash
-git clone https://github.com/Galib-272/foodloop.git
-cd foodloop
+git clone https://github.com/Tanvir-kzs/Foodloop_FoodsphereAI.git
+cd Foodloop_FoodsphereAI
 npm install
 npm run dev
 ```
