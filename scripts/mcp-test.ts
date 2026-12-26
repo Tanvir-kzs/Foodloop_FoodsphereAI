@@ -31,7 +31,8 @@ async function main() {
     `predict_leftover = web app (${lo.leftover_units} units, range ${lo.range_80})`);
   const risk = data(await f.callTool({ name: 'predict_waste_risk', arguments: args }));
   check(risk.waste_risk === web.waste_level && JSON.stringify(risk.probabilities) === JSON.stringify(web.probabilities), `predict_waste_risk = web app (${risk.waste_risk})`);
-  const rank = data(await f.callTool({ name: 'rank_organizations', arguments: { food_category: 'Prepared Food', quantity: 40, unit: 'portions', hours_until_deadline: 8 } }));
+  // 24 h always covers one opening period, so the check also passes at night when every organization is closed.
+  const rank = data(await f.callTool({ name: 'rank_organizations', arguments: { food_category: 'Prepared Food', quantity: 40, unit: 'portions', hours_until_deadline: 24 } }));
   check(Array.isArray(rank.ranked) && rank.ranked.length > 0 && rank.ranked.every((r: any, i: number, a: any[]) => i === 0 || a[i - 1].score >= r.score),
     `rank_organizations: ${rank.eligible} eligible, top "${rank.ranked?.[0]?.organization}" (${rank.ranked?.[0]?.score}), ${rank.excluded?.length} excluded by safety rules`);
   const frozen = data(await f.callTool({ name: 'rank_organizations', arguments: { food_category: 'Dairy', quantity: 5, unit: 'kg', storage_requirement: 'frozen', hours_until_deadline: 24 } }));
