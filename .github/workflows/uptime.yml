@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      SITE: https://foodloop-beta.vercel.app
+      SITE: https://foodloop-foodsphereai.vercel.app
     steps:
       - name: Health check
         run: |

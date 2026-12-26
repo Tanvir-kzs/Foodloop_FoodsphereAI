@@ -8,7 +8,6 @@ import { migrate } from './migrations';
  * Production: Turso (hosted SQLite) when TURSO_DATABASE_URL / TURSO_AUTH_TOKEN are set.
  */
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = Record<string, any>;
 
 export interface Statement {
@@ -324,7 +323,6 @@ function openLocal(): Database {
  * It has the same synchronous prepare/get/all/run API, so the rest of the app is unchanged.
  */
 function openRemote(url: string, authToken?: string): Database {
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
   const Libsql = require('libsql') as new (url: string, opts?: { authToken?: string }) => RawDb;
   const connect = () => new Libsql(url, authToken ? { authToken } : {});
   let raw = connect();

@@ -6,7 +6,6 @@ import { did, fmtDateTime, qty } from '@/lib/format';
 import { TASK_STATUS_LABEL, type TaskStatus } from '@/lib/constants';
 import { StaggerItem, StaggerList } from '@/components/motion';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Task = Record<string, any>;
 
 export function TaskList({ tasks, mode, compact }: { tasks: Task[]; mode: 'open' | 'assigned' | 'completed'; compact?: boolean }) {

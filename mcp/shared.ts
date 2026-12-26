@@ -52,7 +52,6 @@ export function parseCsv(text: string): Record<string, string>[] {
 }
 
 type ToolConfig = { title: string; description: string; inputSchema?: Record<string, ZodTypeAny>; annotations?: Record<string, boolean> };
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Handler = (args: any) => Promise<{ content: { type: 'text'; text: string }[]; isError?: boolean; structuredContent?: Record<string, unknown> }>;
 
 /** registerTool without the SDK's deep generic inference (it overflows TypeScript); zod still validates every input at runtime. */

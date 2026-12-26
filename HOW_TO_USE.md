@@ -2,7 +2,7 @@
 
 This guide is for people who have never used FoodLoop. It follows **one real donation** from the moment a restaurant sees it will have food left over until a community kitchen confirms it arrived, and it tells you **where to click and what to type** at every step.
 
-Website: **https://foodloop-beta.vercel.app**
+Website: **https://foodloop-foodsphereai.vercel.app**
 
 ---
 

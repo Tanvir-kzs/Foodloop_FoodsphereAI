@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-const SITE_URL = process.env.APP_URL || 'https://foodloop-beta.vercel.app';
+const SITE_URL = process.env.APP_URL || 'https://foodloop-foodsphereai.vercel.app';
 
 /** Public pages can be indexed; the signed-in app, onboarding, password flows and the API cannot. */
 export default function robots(): MetadataRoute.Robots {

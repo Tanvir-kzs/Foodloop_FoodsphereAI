@@ -24,7 +24,6 @@ export type Org = {
   created_at: string;
 };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function parseOrg(row: Record<string, any> | undefined): Org | null {
   if (!row) return null;
   return {

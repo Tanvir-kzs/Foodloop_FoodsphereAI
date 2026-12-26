@@ -6,7 +6,7 @@ import { MotionProvider } from '@/components/motion';
 
 const inter = Inter({ subsets: ['latin'] });
 
-const SITE_URL = process.env.APP_URL || 'https://foodloop-beta.vercel.app';
+const SITE_URL = process.env.APP_URL || 'https://foodloop-foodsphereai.vercel.app';
 const DESCRIPTION =
   'FoodLoop helps businesses predict surplus food, connect with suitable recipient organizations, and coordinate food rescue before edible food goes to waste.';
 
